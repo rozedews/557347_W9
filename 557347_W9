@@ -1,0 +1,82 @@
+#include <iostream>
+#include <cmath>
+#include <iomanip>
+using namespace std;
+// Namespace untuk mengelompokkan konstanta dan fungsi geometri
+namespace Geometry {
+    const double PI = 3.1416;
+
+    // A. Fungsi distance: Jarak antara dua titik (x1, y1) dan (x2, y2)
+    double distance(double x1, double y1, double x2, double y2) {
+        // Menghitung perubahan kuadrat pada sumbu x dan y
+        double dx_sq = pow(x2 - x1, 2);
+        double dy_sq = pow(y2 - y1, 2);
+        
+        // Rumus jarak: sqrt(dx^2 + dy^2)
+        return sqrt(dx_sq + dy_sq);
+    }
+    // C. Fungsi circumference: Keliling (2 * PI * r)
+    double circumference(double r) {
+        return 2 * PI * r;
+    }
+    // D. Fungsi area: Luas (PI * r^2)
+    double area(double r) {
+        return PI * pow(r, 2);
+    }
+}
+// B. Fungsi radius: Radius adalah jarak antara pusat (xc, yc) dan titik (xp, yp)
+// Fungsi ini memanggil fungsi distance dari namespace Geometry
+double radius(double xc, double yc, double xp, double yp) {
+    return Geometry::distance(xc, yc, xp, yp);
+}
+// Fungsi Utama (main)
+int main() {
+    double cx, cy; // Koordinat Pusat (Center)
+    double px, py; // Koordinat Titik pada Lingkaran (Point)
+
+    // Input
+    cout << " Titik Koordinat " << endl;
+    
+    // Input Titik Pusat
+    cout << "Masukkan koordinat X pusat (cx): ";
+    cin >> cx;
+    cout << "Masukkan koordinat Y pusat (cy): ";
+    cin >> cy;
+    
+    // Input Titik pada Lingkaran
+    cout << "Masukkan koordinat X titik (px): ";
+    cin >> px;
+    cout << "Masukkan koordinat Y titik (py): ";
+    cin >> py;
+
+    // Penghitungan
+    
+    // 1. Hitung Radius
+    double r = radius(cx, cy, px, py);
+    
+    // Periksa kasus radius nol
+    if (r < 0.0001) { // Membandingkan dengan epsilon kecil untuk floating point
+        cout << "\nTitik pusat dan titik pada lingkaran hampir sama. Radius = 0." << endl;
+        return 0;
+    }
+    // 2. Hitung Diameter
+    double d = 2 * r;
+
+    // 3. Hitung Keliling (Memanggil fungsi dari namespace Geometry)
+    double c = Geometry::circumference(r);
+
+    // 4. Hitung Luas (Memanggil fungsi dari namespace Geometry)
+    double a = Geometry::area(r);
+
+    // Output Hasil 
+    cout << "\n Hasil Perhitungan " << endl;
+    // Atur presisi output
+    cout << fixed << setprecision(2); 
+    
+    cout << "Radius (r): " << r << endl;
+    cout << "Diameter: " << d << endl;
+    cout << "Keliling (Circumference): " << c << endl;
+    cout << "Luas (Area): " << a << endl;
+
+    return 0;
+}
